@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayPal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=PayPal-Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="iphone-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <img src="https://www.paypalobjects.com/webstatic/icon/pp258.png" alt="PayPal" class="logo">
+                <div class="header-icons">
+                    <button class="icon-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="#0070BA"/>
+                        </svg>
+                    </button>
+                    <button class="icon-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" fill="#0070BA"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Balance Section -->
+        <section class="balance-section">
+            <div class="balance-card">
+                <h2 class="balance-label">PayPal balance</h2>
+                <div class="balance-amount">$0.00</div>
+                <button class="add-money-btn">Add money</button>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <div class="action-grid">
+                <button class="action-btn" onclick="openSendModal()">
+                    <div class="action-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="#0070BA"/>
+                        </svg>
+                    </div>
+                    <span>Send</span>
+                </button>
+                <button class="action-btn">
+                    <div class="action-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                            <path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z" fill="#0070BA"/>
+                        </svg>
+                    </div>
+                    <span>Request</span>
+                </button>
+                <button class="action-btn">
+                    <div class="action-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                            <path d="M9 11H7v9h2v-9zm4 0h-2v9h2v-9zm4 0h-2v9h2v-9zm2.5-7H19V2h-2v2H7V2H5v2H3.5C2.67 4 2 4.67 2 5.5v2h20v-2c0-.83-.67-1.5-1.5-1.5z" fill="#0070BA"/>
+                        </svg>
+                    </div>
+                    <span>Pay</span>
+                </button>
+                <button class="action-btn">
+                    <div class="action-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="#0070BA"/>
+                        </svg>
+                    </div>
+                    <span>Split</span>
+                </button>
+            </div>
+        </section>
+
+<!-- Remove Recent Activity Section -->
+
+        <!-- Send Money Modal -->
+        <div id="sendModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Send money</h2>
+                    <button class="close-btn" onclick="closeSendModal()">&times;</button>
+                </div>
+                <form id="sendForm" onsubmit="handleSendMoney(event)">
+                    <div class="form-group">
+                        <label>Send to</label>
+                        <input type="email" placeholder="Email or mobile" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <div class="amount-input">
+                            <span class="currency">$</span>
+                            <input type="number" step="0.01" placeholder="0.00" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>What's this for?</label>
+                        <input type="text" placeholder="Optional note">
+                    </div>
+                    <button type="submit" class="send-btn">Send Now</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Hold Message Modal -->
+        <div id="holdModal" class="modal">
+            <div class="modal-content hold-modal">
+                <div class="modal-header">
+                    <h2>Payment on Hold</h2>
+                </div>
+                <div class="hold-message">
+                    <div class="hold-icon">⏸️</div>
+                    <h3>Send Request on Hold</h3>
+                    <p>Your send request has been put on hold for security verification.</p>
+                    <p><strong>The recipient must first send $50.00 to release the funds.</strong></p>
+                    <p>Once the recipient sends $50.00, your funds will be automatically released to them.</p>
+                    <button onclick="closeHoldModal()" class="continue-btn">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
